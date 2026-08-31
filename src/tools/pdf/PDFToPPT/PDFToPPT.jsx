@@ -2,86 +2,191 @@ import React, { useState } from "react";
 import axios from "axios";
 import "./PDFToPPT.css";
 
-const API_URL = "http://localhost:5000";
+import { toolsApi } from "../../../api/toolsApi";
+import DownloadFile from "../../../components/DownloadFile";
 
 const PDFToPPT = () => {
   const [file, setFile] = useState(null);
+
   const [loading, setLoading] = useState(false);
+
   const [downloadUrl, setDownloadUrl] = useState("");
+
+  const [downloadName, setDownloadName] = useState("");
+
   const [error, setError] = useState("");
+
   const [success, setSuccess] = useState("");
 
+
+  /* =========================
+     FILE SELECT
+  ========================= */
+
   const handleFileChange = (e) => {
-    const selectedFile = e.target.files?.[0];
+    const selectedFile =
+      e.target.files?.[0];
 
     setError("");
     setSuccess("");
     setDownloadUrl("");
+    setDownloadName("");
 
     if (!selectedFile) {
       setFile(null);
       return;
     }
 
-    const extension = selectedFile.name
-      .split(".")
-      .pop()
-      .toLowerCase();
+
+    /* FILE TYPE */
+
+    const extension =
+      selectedFile.name
+        .split(".")
+        .pop()
+        .toLowerCase();
 
     if (extension !== "pdf") {
-      setError("Only PDF files are supported.");
+
+      setError(
+        "Only PDF files are supported."
+      );
+
       setFile(null);
+
       return;
     }
 
-    if (selectedFile.size > 50 * 1024 * 1024) {
-      setError("File size cannot exceed 50 MB.");
+
+    /* FILE SIZE */
+
+    if (
+      selectedFile.size >
+      50 * 1024 * 1024
+    ) {
+
+      setError(
+        "File size cannot exceed 50 MB."
+      );
+
       setFile(null);
+
       return;
     }
+
 
     setFile(selectedFile);
   };
 
+
+  /* =========================
+     CONVERT PDF → PPT
+  ========================= */
+
   const convertToPpt = async () => {
+
     if (!file) {
-      setError("Please select a PDF file first.");
+
+      setError(
+        "Please select a PDF file first."
+      );
+
       return;
     }
 
+
     try {
+
       setLoading(true);
+
       setError("");
       setSuccess("");
       setDownloadUrl("");
+      setDownloadName("");
 
-      const formData = new FormData();
 
-      formData.append("file", file);
+      /* FORM DATA */
 
-      const response = await axios.post(
-        `${API_URL}/api/tools/pdf-to-ppt`,
-        formData,
-        {
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
-        }
+      const formData =
+        new FormData();
+
+      formData.append(
+        "file",
+        file
       );
 
-      if (response.data.success) {
-        const url =
-          `${API_URL}${response.data.file.downloadUrl}`;
 
-        setDownloadUrl(url);
+      /* API CALL */
+
+      const response =
+        await axios.post(
+          toolsApi.pdfToPpt,
+          formData,
+          {
+            headers: {
+              "Content-Type":
+                "multipart/form-data",
+            },
+          }
+        );
+
+
+      /* SUCCESS */
+
+      if (
+        response.data.success
+      ) {
+
+        const generatedFileName =
+          response.data.file.fileName;
+
+
+        /*
+          Common backend download API
+        */
+
+        setDownloadUrl(
+          toolsApi.download(
+            generatedFileName
+          )
+        );
+
+
+        /*
+          Original filename
+
+          Example:
+          presentation.pdf
+
+          ↓
+
+          presentation-TS.pptx
+        */
+
+        const originalName =
+          file.name.replace(
+            /\.[^/.]+$/,
+            ""
+          );
+
+
+        setDownloadName(
+          `${originalName}-TS`
+        );
+
 
         setSuccess(
           "PDF converted to PowerPoint successfully."
         );
       }
 
+
     } catch (err) {
-      console.error(err);
+
+      console.error(
+        "PDF TO PPT ERROR:",
+        err
+      );
 
       setError(
         err.response?.data?.message ||
@@ -89,30 +194,56 @@ const PDFToPPT = () => {
       );
 
     } finally {
+
       setLoading(false);
+
     }
   };
 
+
+  /* =========================
+     RESET
+  ========================= */
+
   const resetFile = () => {
+
     setFile(null);
+
     setError("");
+
     setSuccess("");
+
     setDownloadUrl("");
 
+    setDownloadName("");
+
+
     const input =
-      document.getElementById("pdf-ppt-file");
+      document.getElementById(
+        "pdf-ppt-file"
+      );
+
 
     if (input) {
       input.value = "";
     }
   };
 
+
+  /* =========================
+     UI
+  ========================= */
+
   return (
+
     <div className="pdf-ppt-page">
 
       <div className="pdf-ppt-card">
 
-        {/* HEADER */}
+
+        {/* =========================
+            HEADER
+        ========================= */}
 
         <div className="pdf-ppt-header">
 
@@ -121,18 +252,24 @@ const PDFToPPT = () => {
           </div>
 
           <div>
-            <h2>PDF to PowerPoint</h2>
+
+            <h2>
+              PDF to PowerPoint
+            </h2>
 
             <p>
-              Convert your PDF into a PowerPoint
-              presentation.
+              Convert your PDF into a
+              PowerPoint presentation.
             </p>
+
           </div>
 
         </div>
 
 
-        {/* UPLOAD */}
+        {/* =========================
+            UPLOAD
+        ========================= */}
 
         <label
           htmlFor="pdf-ppt-file"
@@ -144,9 +281,11 @@ const PDFToPPT = () => {
           </div>
 
           <h3>
+
             {file
               ? file.name
               : "Choose PDF Document"}
+
           </h3>
 
           <p>
@@ -159,18 +298,22 @@ const PDFToPPT = () => {
 
         </label>
 
+
         <input
           id="pdf-ppt-file"
           type="file"
-          accept=".pdf"
+          accept=".pdf,application/pdf"
           onChange={handleFileChange}
           hidden
         />
 
 
-        {/* SELECTED FILE */}
+        {/* =========================
+            SELECTED FILE
+        ========================= */}
 
         {file && (
+
           <div className="pdf-ppt-selected">
 
             <div className="pdf-ppt-file-left">
@@ -186,49 +329,89 @@ const PDFToPPT = () => {
                 </strong>
 
                 <small>
-                  {(file.size / 1024 / 1024).toFixed(2)}
+
+                  {(
+                    file.size /
+                    1024 /
+                    1024
+                  ).toFixed(2)}
+
                   {" "}MB
+
                 </small>
 
               </div>
 
             </div>
 
+
             <button
               className="pdf-ppt-remove"
               onClick={resetFile}
+              type="button"
             >
+
               ✕
+
             </button>
 
           </div>
+
         )}
 
 
-        {/* ERROR */}
+        {/* =========================
+            ERROR
+        ========================= */}
 
         {error && (
-          <div className="pdf-ppt-message pdf-ppt-error">
+
+          <div
+            className="
+              pdf-ppt-message
+              pdf-ppt-error
+            "
+          >
+
             ❌ {error}
+
           </div>
+
         )}
 
 
-        {/* SUCCESS */}
+        {/* =========================
+            SUCCESS
+        ========================= */}
 
         {success && (
-          <div className="pdf-ppt-message pdf-ppt-success">
+
+          <div
+            className="
+              pdf-ppt-message
+              pdf-ppt-success
+            "
+          >
+
             ✅ {success}
+
           </div>
+
         )}
 
 
-        {/* CONVERT BUTTON */}
+        {/* =========================
+            CONVERT
+        ========================= */}
 
         <button
           className="pdf-ppt-convert"
           onClick={convertToPpt}
-          disabled={!file || loading}
+          disabled={
+            !file ||
+            loading
+          }
+          type="button"
         >
 
           {loading
@@ -238,21 +421,28 @@ const PDFToPPT = () => {
         </button>
 
 
-        {/* DOWNLOAD */}
+        {/* =========================
+            COMMON DOWNLOAD
+        ========================= */}
 
         {downloadUrl && (
-          <a
-            href={downloadUrl}
-            className="pdf-ppt-download"
-            download
-          >
-            ⬇️ Download PowerPoint
-          </a>
+
+          <DownloadFile
+            downloadUrl={
+              downloadUrl
+            }
+            defaultName={
+              downloadName
+            }
+            extension=".pptx"
+          />
+
         )}
 
       </div>
 
     </div>
+
   );
 };
 

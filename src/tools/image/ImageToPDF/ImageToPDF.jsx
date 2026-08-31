@@ -3,264 +3,427 @@ import { jsPDF } from "jspdf";
 import { Helmet } from "react-helmet-async";
 import "./ImageToPDF.css";
 
+import DownloadFile from "../../../components/DownloadFile";
+
 function ImageToPDF() {
   const [files, setFiles] = useState([]);
   const [dragActive, setDragActive] = useState(false);
-  const [pageSize, setPageSize] = useState("a4");
-  const [orientation, setOrientation] = useState("portrait");
-  const [margin, setMargin] = useState(10);
-  const [loading, setLoading] = useState(false);
+
+  const [pageSize, setPageSize] =
+    useState("a4");
+
+  const [orientation, setOrientation] =
+    useState("portrait");
+
+  const [margin, setMargin] =
+    useState(10);
+
+  const [loading, setLoading] =
+    useState(false);
+
+  const [downloadUrl, setDownloadUrl] =
+    useState("");
+
+
+  /* =========================
+     ADD FILES
+  ========================= */
 
   const handleFiles = (selectedFiles) => {
-    const imageFiles = Array.from(selectedFiles).filter((file) =>
-      file.type.startsWith("image/")
-    );
+    const imageFiles =
+      Array.from(selectedFiles).filter(
+        (file) =>
+          file.type.startsWith("image/")
+      );
 
     if (imageFiles.length === 0) {
       alert("Please select image files.");
       return;
     }
 
-    const newFiles = imageFiles.map((file) => ({
-      file,
-      url: URL.createObjectURL(file),
-    }));
+    const newFiles =
+      imageFiles.map((file) => ({
+        file,
+        url: URL.createObjectURL(file),
+      }));
 
-    setFiles((prev) => [...prev, ...newFiles]);
+    setFiles((prev) => [
+      ...prev,
+      ...newFiles,
+    ]);
+
+    setDownloadUrl("");
   };
+
+
+  /* =========================
+     INPUT
+  ========================= */
 
   const handleInput = (e) => {
     handleFiles(e.target.files);
+
     e.target.value = "";
   };
 
+
+  /* =========================
+     DROP
+  ========================= */
+
   const handleDrop = (e) => {
     e.preventDefault();
+
     setDragActive(false);
 
-    handleFiles(e.dataTransfer.files);
+    handleFiles(
+      e.dataTransfer.files
+    );
   };
+
+
+  /* =========================
+     REMOVE FILE
+  ========================= */
 
   const removeFile = (index) => {
     setFiles((prev) => {
-      const removed = prev[index];
+
+      const removed =
+        prev[index];
 
       if (removed) {
-        URL.revokeObjectURL(removed.url);
+        URL.revokeObjectURL(
+          removed.url
+        );
       }
 
-      return prev.filter((_, i) => i !== index);
+      return prev.filter(
+        (_, i) => i !== index
+      );
     });
+
+    setDownloadUrl("");
   };
 
-  const moveFile = (index, direction) => {
-    setFiles((prev) => {
-      const updated = [...prev];
 
-      const newIndex = index + direction;
+  /* =========================
+     MOVE FILE
+  ========================= */
+
+  const moveFile = (
+    index,
+    direction
+  ) => {
+
+    setFiles((prev) => {
+
+      const updated = [
+        ...prev,
+      ];
+
+      const newIndex =
+        index + direction;
 
       if (
         newIndex < 0 ||
-        newIndex >= updated.length
+        newIndex >=
+          updated.length
       ) {
         return updated;
       }
 
-      [updated[index], updated[newIndex]] = [
+      [
+        updated[index],
+        updated[newIndex],
+      ] = [
         updated[newIndex],
         updated[index],
       ];
 
       return updated;
     });
+
+    setDownloadUrl("");
   };
 
-  /*
-    Convert image into a JPEG data URL.
 
-    This is more reliable on mobile browsers
-    than directly passing HTMLImageElement
-    or PNG/WEBP data to jsPDF.
-  */
+  /* =========================
+     IMAGE → JPEG
+  ========================= */
 
   const imageToJpeg = (file) => {
-    return new Promise((resolve, reject) => {
-      const objectUrl = URL.createObjectURL(file);
 
-      const image = new Image();
+    return new Promise(
+      (resolve, reject) => {
 
-      image.onload = () => {
-        try {
-          const MAX_SIZE = 1800;
+        const objectUrl =
+          URL.createObjectURL(
+            file
+          );
 
-          let width = image.naturalWidth;
-          let height = image.naturalHeight;
+        const image =
+          new Image();
 
-          if (
-            width > MAX_SIZE ||
-            height > MAX_SIZE
-          ) {
-            const ratio = Math.min(
-              MAX_SIZE / width,
-              MAX_SIZE / height
+        image.onload = () => {
+
+          try {
+
+            const MAX_SIZE = 1800;
+
+            let width =
+              image.naturalWidth;
+
+            let height =
+              image.naturalHeight;
+
+
+            if (
+              width > MAX_SIZE ||
+              height > MAX_SIZE
+            ) {
+
+              const ratio =
+                Math.min(
+                  MAX_SIZE / width,
+                  MAX_SIZE / height
+                );
+
+              width =
+                Math.round(
+                  width * ratio
+                );
+
+              height =
+                Math.round(
+                  height * ratio
+                );
+            }
+
+
+            const canvas =
+              document.createElement(
+                "canvas"
+              );
+
+            canvas.width =
+              width;
+
+            canvas.height =
+              height;
+
+
+            const context =
+              canvas.getContext(
+                "2d",
+                {
+                  alpha: false,
+                }
+              );
+
+
+            if (!context) {
+              throw new Error(
+                "Canvas is not supported."
+              );
+            }
+
+
+            /*
+              White background
+              for transparent PNG/WEBP
+            */
+
+            context.fillStyle =
+              "#ffffff";
+
+            context.fillRect(
+              0,
+              0,
+              width,
+              height
             );
 
-            width = Math.round(width * ratio);
-            height = Math.round(height * ratio);
-          }
 
-          const canvas = document.createElement("canvas");
-
-          canvas.width = width;
-          canvas.height = height;
-
-          const context = canvas.getContext("2d", {
-            alpha: false,
-          });
-
-          if (!context) {
-            throw new Error(
-              "Canvas is not supported."
+            context.drawImage(
+              image,
+              0,
+              0,
+              width,
+              height
             );
+
+
+            const jpegData =
+              canvas.toDataURL(
+                "image/jpeg",
+                0.85
+              );
+
+
+            URL.revokeObjectURL(
+              objectUrl
+            );
+
+
+            resolve({
+              data: jpegData,
+              width,
+              height,
+            });
+
+          } catch (error) {
+
+            URL.revokeObjectURL(
+              objectUrl
+            );
+
+            reject(error);
           }
+        };
 
-          // White background for transparent PNG/WEBP
-          context.fillStyle = "#ffffff";
 
-          context.fillRect(
-            0,
-            0,
-            width,
-            height
+        image.onerror = () => {
+
+          URL.revokeObjectURL(
+            objectUrl
           );
 
-          context.drawImage(
-            image,
-            0,
-            0,
-            width,
-            height
+          reject(
+            new Error(
+              `Unable to load image: ${file.name}`
+            )
           );
+        };
 
-          const jpegData = canvas.toDataURL(
-            "image/jpeg",
-            0.85
-          );
 
-          URL.revokeObjectURL(objectUrl);
-
-          resolve({
-            data: jpegData,
-            width,
-            height,
-          });
-        } catch (error) {
-          URL.revokeObjectURL(objectUrl);
-          reject(error);
-        }
-      };
-
-      image.onerror = () => {
-        URL.revokeObjectURL(objectUrl);
-
-        reject(
-          new Error(
-            `Unable to load image: ${file.name}`
-          )
-        );
-      };
-
-      image.src = objectUrl;
-    });
+        image.src =
+          objectUrl;
+      }
+    );
   };
 
+
+  /* =========================
+     CREATE PDF
+  ========================= */
+
   const createPDF = async () => {
+
     if (files.length === 0) {
-      alert("Please add at least one image.");
+      alert(
+        "Please add at least one image."
+      );
+
       return;
     }
 
+
     setLoading(true);
 
+    setDownloadUrl("");
+
+
     try {
-      /*
-        Create first PDF page.
-      */
 
-      const pdf = new jsPDF({
-        orientation,
-        unit: "mm",
-        format: pageSize,
-        compress: true,
-      });
+      const pdf =
+        new jsPDF({
+          orientation,
+          unit: "mm",
+          format: pageSize,
+          compress: true,
+        });
 
-      for (let i = 0; i < files.length; i++) {
+
+      for (
+        let i = 0;
+        i < files.length;
+        i++
+      ) {
+
+        const imageData =
+          await imageToJpeg(
+            files[i].file
+          );
+
+
         /*
-          Convert image to JPEG through canvas.
-        */
-
-        const imageData = await imageToJpeg(
-          files[i].file
-        );
-
-        /*
-          Add new page for every image
-          except the first one.
+          New page for every
+          image except first.
         */
 
         if (i > 0) {
+
           pdf.addPage(
             pageSize,
             orientation
           );
         }
 
+
         const pageWidth =
-          pdf.internal.pageSize.getWidth();
+          pdf.internal.pageSize
+            .getWidth();
 
         const pageHeight =
-          pdf.internal.pageSize.getHeight();
+          pdf.internal.pageSize
+            .getHeight();
+
 
         const availableWidth =
-          pageWidth - margin * 2;
+          pageWidth -
+          margin * 2;
 
         const availableHeight =
-          pageHeight - margin * 2;
+          pageHeight -
+          margin * 2;
+
 
         /*
-          Calculate image dimensions
-          while keeping aspect ratio.
+          Keep image aspect ratio
         */
 
         const imageRatio =
           imageData.width /
           imageData.height;
 
-        let imageWidth = availableWidth;
+
+        let imageWidth =
+          availableWidth;
 
         let imageHeight =
-          imageWidth / imageRatio;
+          imageWidth /
+          imageRatio;
 
-        if (imageHeight > availableHeight) {
-          imageHeight = availableHeight;
+
+        if (
+          imageHeight >
+          availableHeight
+        ) {
+
+          imageHeight =
+            availableHeight;
 
           imageWidth =
-            imageHeight * imageRatio;
+            imageHeight *
+            imageRatio;
         }
 
+
         /*
-          Center image on page.
+          Center image
         */
 
         const x =
-          (pageWidth - imageWidth) / 2;
+          (pageWidth -
+            imageWidth) /
+          2;
 
         const y =
-          (pageHeight - imageHeight) / 2;
+          (pageHeight -
+            imageHeight) /
+          2;
 
-        /*
-          Add converted JPEG.
-        */
 
         pdf.addImage(
           imageData.data,
@@ -273,50 +436,43 @@ function ImageToPDF() {
           "MEDIUM"
         );
 
+
         /*
-          Allow mobile browser to breathe
-          between large images.
+          Give browser time
         */
 
-        await new Promise((resolve) =>
-          setTimeout(resolve, 20)
+        await new Promise(
+          (resolve) =>
+            setTimeout(
+              resolve,
+              20
+            )
         );
       }
 
+
       /*
-        Generate Blob instead of directly using save().
-        This is more reliable on mobile browsers.
+        PDF Blob
       */
 
       const pdfBlob =
         pdf.output("blob");
 
-      const downloadUrl =
-        URL.createObjectURL(pdfBlob);
-
-      const link =
-        document.createElement("a");
-
-      link.href = downloadUrl;
-
-      link.download =
-        "TSTools-Images.pdf";
-
-      document.body.appendChild(link);
-
-      link.click();
-
-      document.body.removeChild(link);
 
       /*
-        Give browser time to start download.
+        Browser URL
       */
 
-      setTimeout(() => {
-        URL.revokeObjectURL(downloadUrl);
-      }, 1000);
+      const url =
+        URL.createObjectURL(
+          pdfBlob
+        );
+
+
+      setDownloadUrl(url);
 
     } catch (error) {
+
       console.error(
         "PDF creation error:",
         error
@@ -325,22 +481,70 @@ function ImageToPDF() {
       alert(
         "Unable to create the PDF. Please try a smaller image or fewer images."
       );
+
     } finally {
+
       setLoading(false);
     }
   };
 
+
+  /* =========================
+     CLEAR ALL
+  ========================= */
+
   const clearAll = () => {
-    files.forEach((item) => {
-      URL.revokeObjectURL(item.url);
-    });
+
+    files.forEach(
+      (item) => {
+        URL.revokeObjectURL(
+          item.url
+        );
+      }
+    );
+
+    if (downloadUrl) {
+      URL.revokeObjectURL(
+        downloadUrl
+      );
+    }
 
     setFiles([]);
+
+    setDownloadUrl("");
   };
+
+
+  /* =========================
+     DEFAULT DOWNLOAD NAME
+  ========================= */
+
+  const getDefaultName = () => {
+
+    if (!files.length) {
+      return "Images-TS";
+    }
+
+
+    const originalName =
+      files[0].file.name.replace(
+        /\.[^/.]+$/,
+        ""
+      );
+
+
+    return `${originalName}-TS`;
+  };
+
+
+  /* =========================
+     UI
+  ========================= */
 
   return (
     <>
       <Helmet>
+
         <title>
           Image to PDF Converter | JPG PNG to PDF - TSTools
         </title>
@@ -354,24 +558,36 @@ function ImageToPDF() {
           name="keywords"
           content="image to pdf, jpg to pdf, png to pdf, image converter, images to pdf online"
         />
+
       </Helmet>
+
 
       <main className="image-pdf-page">
 
         <div className="image-pdf-container">
 
+
+          {/* =====================
+              HEADING
+          ====================== */}
+
           <div className="image-pdf-heading">
 
-            <h1>Image to PDF</h1>
+            <h1>
+              Image to PDF
+            </h1>
 
             <p>
-              Convert multiple images into a single PDF file.
+              Convert multiple images
+              into a single PDF file.
             </p>
 
           </div>
 
 
-          {/* Upload */}
+          {/* =====================
+              UPLOAD
+          ====================== */}
 
           <label
             className={`image-pdf-upload ${
@@ -379,13 +595,19 @@ function ImageToPDF() {
                 ? "drag-active"
                 : ""
             }`}
+
             onDragOver={(e) => {
+
               e.preventDefault();
+
               setDragActive(true);
+
             }}
+
             onDragLeave={() =>
               setDragActive(false)
             }
+
             onDrop={handleDrop}
           >
 
@@ -395,7 +617,9 @@ function ImageToPDF() {
                 Drop images here
               </h3>
 
-              <p>or</p>
+              <p>
+                or
+              </p>
 
               <span>
                 Choose Images
@@ -407,6 +631,7 @@ function ImageToPDF() {
 
             </div>
 
+
             <input
               type="file"
               accept="image/*"
@@ -417,10 +642,14 @@ function ImageToPDF() {
           </label>
 
 
-          {/* Selected Images */}
+          {/* =====================
+              SELECTED IMAGES
+          ====================== */}
 
           {files.length > 0 && (
+
             <>
+
               <section className="selected-images">
 
                 <div className="selected-header">
@@ -428,6 +657,7 @@ function ImageToPDF() {
                   <h2>
                     Images ({files.length})
                   </h2>
+
 
                   <button
                     onClick={clearAll}
@@ -443,6 +673,7 @@ function ImageToPDF() {
 
                   {files.map(
                     (item, index) => (
+
                       <div
                         className="image-item"
                         key={`${item.file.name}-${index}`}
@@ -464,7 +695,8 @@ function ImageToPDF() {
                             {(
                               item.file.size /
                               1024
-                            ).toFixed(1)}{" "}
+                            ).toFixed(1)}
+                            {" "}
                             KB
                           </span>
 
@@ -520,6 +752,7 @@ function ImageToPDF() {
                         </div>
 
                       </div>
+
                     )
                   )}
 
@@ -528,7 +761,9 @@ function ImageToPDF() {
               </section>
 
 
-              {/* PDF Options */}
+              {/* =====================
+                  PDF OPTIONS
+              ====================== */}
 
               <section className="pdf-options">
 
@@ -538,6 +773,9 @@ function ImageToPDF() {
 
 
                 <div className="options-grid">
+
+
+                  {/* PAGE SIZE */}
 
                   <div className="option-group">
 
@@ -553,6 +791,7 @@ function ImageToPDF() {
                         )
                       }
                     >
+
                       <option value="a4">
                         A4
                       </option>
@@ -564,10 +803,13 @@ function ImageToPDF() {
                       <option value="a5">
                         A5
                       </option>
+
                     </select>
 
                   </div>
 
+
+                  {/* ORIENTATION */}
 
                   <div className="option-group">
 
@@ -583,6 +825,7 @@ function ImageToPDF() {
                         )
                       }
                     >
+
                       <option value="portrait">
                         Portrait
                       </option>
@@ -595,6 +838,8 @@ function ImageToPDF() {
 
                   </div>
 
+
+                  {/* MARGIN */}
 
                   <div className="option-group">
 
@@ -612,6 +857,7 @@ function ImageToPDF() {
                         )
                       }
                     >
+
                       <option value="0">
                         No Margin
                       </option>
@@ -635,16 +881,43 @@ function ImageToPDF() {
                 </div>
 
 
+                {/* CREATE */}
+
                 <button
                   className="create-pdf-button"
                   onClick={createPDF}
                   disabled={loading}
                   type="button"
                 >
+
                   {loading
                     ? "Creating PDF..."
                     : "Create PDF"}
+
                 </button>
+
+
+                {/* =====================
+                    COMMON DOWNLOAD
+                ====================== */}
+
+                {downloadUrl && (
+
+                  <DownloadFile
+
+                    downloadUrl={
+                      downloadUrl
+                    }
+
+                    defaultName={
+                      getDefaultName()
+                    }
+
+                    extension=".pdf"
+
+                  />
+
+                )}
 
               </section>
 

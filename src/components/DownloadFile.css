@@ -1,0 +1,60 @@
+.common-download {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.common-download input {
+  flex: 1;
+  min-width: 0;
+
+  height: 46px;
+  padding: 0 13px;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 9px;
+
+  outline: none;
+
+  font-size: 14px;
+  color: #111827;
+  background: #ffffff;
+
+  box-sizing: border-box;
+}
+
+.common-download input:focus {
+  border-color: #2563eb;
+}
+
+.common-download button {
+  height: 46px;
+
+  padding: 0 18px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: #16a34a;
+  color: white;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.common-download button:hover {
+  background: #15803d;
+}
+
+@media (max-width: 600px) {
+  .common-download {
+    flex-direction: column;
+  }
+
+  .common-download input,
+  .common-download button {
+    width: 100%;
+  }
+}

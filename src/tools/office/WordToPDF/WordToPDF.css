@@ -371,7 +371,122 @@
   transform: translateY(-1px);
 }
 
+/* =========================
+   DOWNLOAD SECTION
+========================= */
 
+.download-section {
+  margin-top: 20px;
+}
+
+.download-section > label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  color: #374151;
+}
+
+.download-row {
+  display: flex;
+
+  gap: 10px;
+}
+
+.download-name-input {
+  flex: 1;
+
+  min-width: 0;
+
+  height: 46px;
+
+  padding: 0 13px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #d1d5db;
+
+  border-radius: 9px;
+
+  outline: none;
+
+  font-size: 14px;
+
+  color: #111827;
+
+  background: #ffffff;
+}
+
+.download-name-input:focus {
+  border-color: #2563eb;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(37, 99, 235, 0.08);
+}
+
+.download-section .download-btn {
+  width: auto;
+
+  min-width: 145px;
+
+  min-height: 46px;
+
+  margin-top: 0;
+
+  padding: 11px 18px;
+
+  border: none;
+
+  border-radius: 9px;
+
+  background: #16a34a;
+
+  color: #ffffff;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.download-section .download-btn:hover {
+  background: #15803d;
+
+  transform: translateY(-1px);
+}
+
+.download-hint {
+  display: block;
+
+  margin-top: 7px;
+
+  color: #9ca3af;
+
+  font-size: 11px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+  .download-row {
+    flex-direction: column;
+  }
+
+  .download-section .download-btn {
+    width: 100%;
+  }
+
+}
 /* =========================================
    MOBILE
 ========================================= */
