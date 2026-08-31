@@ -1,0 +1,224 @@
+.tool-card {
+  text-decoration: none;
+  color: inherit;
+
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+
+  padding: 12px;
+
+  display: flex;
+  flex-direction: column;
+
+  transition: 0.2s ease;
+  cursor: pointer;
+}
+
+.tool-card:hover {
+  transform: translateY(-2px);
+  border-color: #d1d5db;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================
+   TOP AREA
+========================= */
+
+.tool-visual {
+  width: 100%;
+  height: 55px;
+
+  display: flex;
+  align-items: center;
+
+  position: relative;
+
+  background: transparent;
+}
+
+
+/* =========================
+   SMALL LOGO
+========================= */
+
+.tool-file-icon {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 8px;
+
+  font-size: 18px;
+  font-weight: 800;
+
+  color: #fff;
+
+  box-shadow: none;
+}
+
+
+/* PDF */
+
+.visual-pdf .tool-file-icon {
+  background: #dc2626;
+}
+
+
+/* WORD */
+
+.visual-word .tool-file-icon {
+  background: #2563eb;
+}
+
+
+/* POWERPOINT */
+
+.visual-ppt .tool-file-icon {
+  background: #ea580c;
+}
+
+
+/* IMAGE */
+
+.visual-img .tool-file-icon {
+  background: #7c3aed;
+}
+
+
+/* TEXT */
+
+.visual-text .tool-file-icon {
+  background: #475569;
+}
+
+
+/* =========================
+   LABEL
+========================= */
+
+.tool-file-label {
+  display: none;
+}
+
+
+/* =========================
+   ARROW
+========================= */
+
+.tool-arrow {
+  position: absolute;
+
+  left: 48px;
+
+  font-size: 17px;
+  color: #9ca3af;
+}
+
+
+/* =========================
+   CONTENT
+========================= */
+
+.tool-card-content {
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* TITLE */
+
+.tool-card-content h3 {
+  margin: 0;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  color: #111827;
+}
+
+
+/* DESCRIPTION */
+
+.tool-card-content p {
+  margin: 6px 0 0;
+
+  color: #6b7280;
+
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+
+/* =========================
+   OPEN TOOL
+========================= */
+
+.tool-open {
+  margin-top: 10px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  color: #2563eb;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tool-open span {
+  font-size: 15px;
+
+  transition: transform 0.2s ease;
+}
+
+.tool-card:hover .tool-open span {
+  transform: translateX(3px);
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+  .tool-card {
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  .tool-visual {
+    height: 48px;
+  }
+
+  .tool-file-icon {
+    width: 36px;
+    height: 36px;
+
+    border-radius: 7px;
+
+    font-size: 15px;
+  }
+
+  .tool-card-content h3 {
+    font-size: 14px;
+  }
+
+  .tool-card-content p {
+    font-size: 11px;
+  }
+
+  .tool-open {
+    font-size: 10px;
+  }
+}

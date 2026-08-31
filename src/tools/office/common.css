@@ -1,0 +1,232 @@
+.office-page {
+  min-height: calc(100vh - 68px);
+  padding: 60px 20px;
+}
+
+.office-container {
+  max-width: 850px;
+  margin: auto;
+}
+
+.office-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.office-heading h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+  color: #111;
+}
+
+.office-heading p {
+  color: #666;
+  font-size: 15px;
+}
+
+.office-upload {
+  min-height: 280px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fff;
+
+  border: 2px dashed #ddd;
+  border-radius: 16px;
+
+  cursor: pointer;
+  text-align: center;
+}
+
+.office-upload:hover {
+  border-color: #111;
+}
+
+.office-upload input {
+  display: none;
+}
+
+.office-icon {
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 15px;
+
+  background: #f1f1f1;
+  border-radius: 10px;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.office-upload h3 {
+  font-size: 20px;
+  margin-bottom: 7px;
+}
+
+.office-upload p {
+  color: #888;
+  margin-bottom: 15px;
+}
+
+.office-upload span {
+  display: inline-block;
+
+  background: #111;
+  color: #fff;
+
+  padding: 11px 18px;
+
+  border-radius: 8px;
+
+  font-size: 13px;
+}
+
+.office-card {
+  background: #fff;
+
+  border: 1px solid #eee;
+
+  border-radius: 14px;
+
+  padding: 22px;
+}
+
+.office-file {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid #eee;
+}
+
+.office-file .office-icon {
+  margin: 0;
+}
+
+.office-file-info {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.office-file-info strong {
+  word-break: break-word;
+}
+
+.office-file-info span {
+  color: #888;
+  font-size: 13px;
+}
+
+.office-file button {
+  border: none;
+
+  background: #eee;
+
+  padding: 9px 13px;
+
+  border-radius: 7px;
+
+  cursor: pointer;
+}
+
+.office-preview {
+  margin: 25px 0;
+
+  padding: 18px;
+
+  background: #f8f8f8;
+
+  border-radius: 10px;
+}
+
+.office-preview h2 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.office-preview p {
+  color: #666;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+  white-space: pre-wrap;
+}
+
+.office-note {
+  color: #777;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+  margin: 25px 0;
+}
+
+.office-loading {
+  padding: 35px 0;
+
+  text-align: center;
+
+  color: #777;
+}
+
+.office-button {
+  width: 100%;
+
+  border: none;
+
+  background: #111;
+
+  color: #fff;
+
+  padding: 13px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  font-size: 14px;
+}
+
+.office-button:hover {
+  background: #292929;
+}
+
+.office-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 520px) {
+  .office-page {
+    padding: 40px 15px;
+  }
+
+  .office-heading h1 {
+    font-size: 32px;
+  }
+
+  .office-card {
+    padding: 16px;
+  }
+
+  .office-file {
+    align-items: flex-start;
+  }
+}

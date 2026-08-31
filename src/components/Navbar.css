@@ -1,0 +1,198 @@
+.navbar {
+  height: 68px;
+
+  position: sticky;
+  top: 0;
+
+  z-index: 1000;
+
+  background: rgba(255, 255, 255, 0.92);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border-bottom: 1px solid #eeeeee;
+}
+
+.navbar-inner {
+  max-width: 1100px;
+  height: 100%;
+
+  margin: auto;
+  padding: 0 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+/* =====================
+   LOGO
+===================== */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  text-decoration: none;
+
+  color: #111;
+
+  font-size: 23px;
+
+  letter-spacing: -0.5px;
+}
+
+.logo-ts {
+  font-weight: 800;
+}
+
+.logo-tools {
+  font-weight: 400;
+  color: #555;
+}
+
+
+/* Small logo mark */
+
+.logo::before {
+  content: "";
+
+  width: 8px;
+  height: 8px;
+
+  margin-right: 2px;
+
+  border-radius: 50%;
+
+  background: #111;
+}
+
+
+/* =====================
+   NAV LINKS
+===================== */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-link {
+  padding: 9px 13px;
+
+  text-decoration: none;
+
+  color: #666;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  border-radius: 8px;
+
+  transition: 0.2s;
+}
+
+.nav-link:hover {
+  color: #111;
+  background: #f5f5f5;
+}
+
+
+/* =====================
+   ALL TOOLS BUTTON
+===================== */
+
+.all-tools-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 14px;
+
+  background: #111;
+
+  color: white;
+
+  border-radius: 8px;
+
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: 0.2s;
+}
+
+.all-tools-btn span {
+  font-size: 15px;
+
+  transition: 0.2s;
+}
+
+.all-tools-btn:hover {
+  background: #2b2b2b;
+
+  transform: translateY(-1px);
+}
+
+.all-tools-btn:hover span {
+  transform: translate(2px, -2px);
+}
+.logo {
+  display: flex;
+  align-items: center;
+
+  text-decoration: none;
+}
+
+.logo img {
+  width: 60px;
+  border-radius: 50%;
+  height: auto;
+  display: block;
+}
+
+/* =====================
+   MOBILE
+===================== */
+
+@media (max-width: 520px) {
+
+  .navbar {
+    height: 62px;
+  }
+
+  .navbar-inner {
+    padding: 0 15px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+  .logo img {
+    width: 50px;
+  }
+  .logo::before {
+    width: 7px;
+    height: 7px;
+  }
+
+  .nav-links {
+    gap: 4px;
+  }
+
+  .nav-link {
+    padding: 8px 9px;
+    font-size: 13px;
+  }
+
+  .all-tools-btn {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+}

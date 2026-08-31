@@ -1,0 +1,631 @@
+/* =========================================
+   PDF COMPRESSOR
+========================================= */
+
+.pdf-compressor-page {
+  min-height: calc(100vh - 64px);
+  padding: 55px 20px 80px;
+
+  background:
+    radial-gradient(
+      circle at top,
+      #f1f5ff 0%,
+      #f8fafc 38%,
+      #ffffff 75%
+    );
+
+  box-sizing: border-box;
+}
+
+.pdf-compressor-container {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.pdf-compressor-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.pdf-compressor-heading h1 {
+  margin: 0 0 10px;
+
+  font-size: clamp(30px, 5vw, 42px);
+  line-height: 1.1;
+
+  font-weight: 800;
+  letter-spacing: -1px;
+
+  color: #111827;
+}
+
+.pdf-compressor-heading p {
+  margin: 0;
+
+  color: #6b7280;
+
+  font-size: 15px;
+}
+
+
+/* =========================================
+   UPLOAD BOX
+========================================= */
+
+.pdf-compressor-upload {
+  min-height: 280px;
+
+  padding: 30px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255, 255, 255, 0.9);
+
+  border: 2px dashed #d1d5db;
+  border-radius: 18px;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.pdf-compressor-upload:hover {
+  border-color: #6366f1;
+
+  background: #ffffff;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.07);
+}
+
+.pdf-compressor-upload input {
+  display: none;
+}
+
+
+/* =========================================
+   UPLOAD CONTENT
+========================================= */
+
+.pdf-compressor-upload-content {
+  text-align: center;
+}
+
+.pdf-compressor-upload-content::before {
+  content: "PDF";
+
+  width: 58px;
+  height: 68px;
+
+  margin: 0 auto 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ef4444;
+
+  color: #fff;
+
+  border-radius: 10px;
+
+  font-size: 17px;
+  font-weight: 800;
+
+  box-shadow:
+    0 10px 20px rgba(239, 68, 68, 0.22);
+}
+
+.pdf-compressor-upload-content h3 {
+  margin: 0 0 8px;
+
+  font-size: 20px;
+  color: #111827;
+}
+
+.pdf-compressor-upload-content p {
+  margin: 0 0 15px;
+
+  color: #9ca3af;
+
+  font-size: 13px;
+}
+
+.pdf-compressor-upload-content span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 18px;
+
+  background: #111827;
+  color: #ffffff;
+
+  border-radius: 9px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: 0.2s ease;
+}
+
+.pdf-compressor-upload:hover
+.pdf-compressor-upload-content span {
+  background: #4f46e5;
+}
+
+.pdf-compressor-upload-content small {
+  display: block;
+
+  margin-top: 14px;
+
+  color: #9ca3af;
+
+  font-size: 11px;
+}
+
+
+/* =========================================
+   COMPRESSOR CARD
+========================================= */
+
+.compressor-card {
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 18px;
+
+  padding: 24px;
+
+  box-shadow:
+    0 10px 35px rgba(15, 23, 42, 0.06);
+}
+
+
+/* =========================================
+   FILE INFO
+========================================= */
+
+.file-info {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid #eef0f3;
+}
+
+.file-icon {
+  width: 48px;
+  height: 55px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ef4444;
+
+  color: #ffffff;
+
+  border-radius: 8px;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  box-shadow:
+    0 6px 14px rgba(239, 68, 68, 0.18);
+}
+
+.file-info div:last-child {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.file-info strong {
+  color: #111827;
+
+  font-size: 14px;
+
+  word-break: break-all;
+}
+
+.file-info span {
+  color: #9ca3af;
+
+  font-size: 12px;
+}
+
+
+/* =========================================
+   COMPRESSION OPTIONS
+========================================= */
+
+.compression-options {
+  padding: 25px 0;
+}
+
+.compression-options h2 {
+  margin: 0 0 14px;
+
+  font-size: 17px;
+
+  color: #111827;
+}
+
+
+/* GRID */
+
+.compression-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 12px;
+}
+
+
+/* OPTION */
+
+.compression-option {
+  position: relative;
+
+  padding: 15px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 11px;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.compression-option:hover {
+  border-color: #a5b4fc;
+
+  transform: translateY(-1px);
+}
+
+.compression-option.active {
+  border-color: #6366f1;
+
+  background: #f5f3ff;
+
+  box-shadow:
+    0 0 0 2px rgba(99, 102, 241, 0.08);
+}
+
+.compression-option input {
+  margin: 0 0 4px;
+
+  accent-color: #6366f1;
+
+  cursor: pointer;
+}
+
+.compression-option strong {
+  color: #111827;
+
+  font-size: 14px;
+}
+
+.compression-option span {
+  color: #6b7280;
+
+  font-size: 11px;
+
+  line-height: 1.45;
+}
+
+
+/* =========================================
+   COMPRESS BUTTON
+========================================= */
+
+.compress-button {
+  width: 100%;
+
+  border: none;
+  border-radius: 10px;
+
+  padding: 13px 16px;
+
+  background: #111827;
+
+  color: #ffffff;
+
+  cursor: pointer;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.compress-button:hover:not(:disabled) {
+  background: #4f46e5;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 8px 18px rgba(79, 70, 229, 0.2);
+}
+
+.compress-button:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.compress-button:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   RESULT
+========================================= */
+
+.compression-result {
+  margin-top: 20px;
+
+  padding: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 25px;
+
+  flex-wrap: wrap;
+
+  background: #f8fafc;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 12px;
+}
+
+.size-box {
+  min-width: 100px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 5px;
+}
+
+.size-box span {
+  color: #9ca3af;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+.size-box strong {
+  color: #111827;
+
+  font-size: 17px;
+}
+
+.arrow {
+  color: #9ca3af;
+
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.reduction {
+  width: 100%;
+
+  text-align: center;
+
+  color: #16a34a;
+
+  font-size: 13px;
+
+  font-weight: 700;
+}
+
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.action-buttons {
+  display: flex;
+
+  gap: 10px;
+
+  margin-top: 18px;
+}
+
+.action-buttons button {
+  flex: 1;
+
+  border: none;
+
+  border-radius: 9px;
+
+  padding: 12px;
+
+  cursor: pointer;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  transition: 0.2s ease;
+}
+
+.download-button {
+  background: #111827;
+
+  color: #ffffff;
+}
+
+.download-button:hover {
+  background: #4f46e5;
+}
+
+.reset-button {
+  background: #f1f5f9;
+
+  color: #334155;
+}
+
+.reset-button:hover {
+  background: #e2e8f0;
+}
+
+
+/* =========================================
+   NOTE
+========================================= */
+
+.compression-note {
+  margin: 18px 0 0;
+
+  color: #9ca3af;
+
+  font-size: 11px;
+
+  line-height: 1.6;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+  .pdf-compressor-page {
+    padding: 35px 14px 60px;
+  }
+
+  .pdf-compressor-heading {
+    margin-bottom: 25px;
+  }
+
+  .pdf-compressor-heading h1 {
+    font-size: 30px;
+  }
+
+  .pdf-compressor-heading p {
+    font-size: 13px;
+  }
+
+  .pdf-compressor-upload {
+    min-height: 240px;
+
+    padding: 20px;
+
+    border-radius: 14px;
+  }
+
+  .pdf-compressor-upload-content h3 {
+    font-size: 18px;
+  }
+
+  .compressor-card {
+    padding: 16px;
+
+    border-radius: 14px;
+  }
+
+  .compression-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .compression-option {
+    padding: 13px;
+  }
+
+  .compression-result {
+    gap: 15px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .action-buttons button {
+    width: 100%;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+
+  .pdf-compressor-page {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .pdf-compressor-heading h1 {
+    font-size: 27px;
+  }
+
+  .pdf-compressor-upload {
+    min-height: 220px;
+  }
+
+  .file-icon {
+    width: 42px;
+    height: 50px;
+  }
+
+  .file-info strong {
+    font-size: 13px;
+  }
+}

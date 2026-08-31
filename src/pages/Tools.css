@@ -1,0 +1,49 @@
+.tools-page {
+  max-width: 1100px;
+  margin: auto;
+  padding: 60px 20px;
+}
+
+.tools-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.tools-header h1 {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.tools-header p {
+  color: #fff7f7;
+  font-size: 16px;
+}
+
+.tool-category {
+  margin-bottom: 55px;
+}
+
+.tool-category h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+@media (max-width: 700px) {
+  .tools-page {
+    padding: 40px 20px;
+  }
+
+  .tools-header h1 {
+    font-size: 34px;
+  }
+
+  .tools-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,0 +1,576 @@
+/* =========================================
+   IMAGE RESIZER PAGE
+========================================= */
+
+.image-resizer-page {
+  min-height: calc(100vh - 64px);
+  padding: 55px 20px 80px;
+  box-sizing: border-box;
+
+  background:
+    radial-gradient(
+      circle at top,
+      #f1f5ff 0%,
+      #f8fafc 42%,
+      #ffffff 80%
+    );
+}
+
+.image-resizer-container {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.resizer-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.resizer-heading h1 {
+  margin: 0 0 10px;
+
+  font-size: clamp(30px, 5vw, 42px);
+  line-height: 1.1;
+
+  font-weight: 800;
+  letter-spacing: -1px;
+
+  color: #111827;
+}
+
+.resizer-heading p {
+  margin: 0;
+
+  color: #6b7280;
+  font-size: 15px;
+}
+
+
+/* =========================================
+   UPLOAD
+========================================= */
+
+.resizer-upload {
+  min-height: 275px;
+
+  padding: 30px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255, 255, 255, 0.94);
+
+  border: 2px dashed #d1d5db;
+  border-radius: 18px;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.resizer-upload:hover,
+.resizer-upload.drag-active {
+  border-color: #6366f1;
+  background: #ffffff;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.07);
+}
+
+.resizer-upload input {
+  display: none;
+}
+
+
+/* =========================================
+   UPLOAD CONTENT
+========================================= */
+
+.resizer-upload-content {
+  text-align: center;
+}
+
+.resizer-upload-content::before {
+  content: "IMG";
+
+  width: 58px;
+  height: 58px;
+
+  margin: 0 auto 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #4f46e5;
+  color: #ffffff;
+
+  border-radius: 11px;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  box-shadow:
+    0 10px 22px rgba(79, 70, 229, 0.2);
+}
+
+.resizer-upload-content h3 {
+  margin: 0 0 8px;
+
+  font-size: 20px;
+  color: #111827;
+}
+
+.resizer-upload-content p {
+  margin: 0 0 14px;
+
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.resizer-upload-content span {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 18px;
+
+  background: #111827;
+  color: #ffffff;
+
+  border-radius: 9px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: 0.2s ease;
+}
+
+.resizer-upload:hover .resizer-upload-content span {
+  background: #4f46e5;
+}
+
+.resizer-upload-content small {
+  display: block;
+
+  margin-top: 14px;
+
+  color: #9ca3af;
+  font-size: 11px;
+}
+
+
+/* =========================================
+   EDITOR
+========================================= */
+
+.resizer-editor {
+  margin-top: 22px;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 18px;
+}
+
+
+/* =========================================
+   COMMON CARD
+========================================= */
+
+.resizer-preview,
+.resizer-controls {
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 18px;
+
+  padding: 20px;
+
+  box-shadow:
+    0 10px 35px rgba(15, 23, 42, 0.06);
+}
+
+
+/* =========================================
+   PREVIEW
+========================================= */
+
+.resizer-preview h3 {
+  margin: 0 0 14px;
+
+  font-size: 16px;
+
+  color: #111827;
+}
+
+.preview-wrapper {
+  min-height: 300px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      45deg,
+      #f1f5f9 25%,
+      transparent 25%
+    ),
+    linear-gradient(
+      -45deg,
+      #f1f5f9 25%,
+      transparent 25%
+    ),
+    linear-gradient(
+      45deg,
+      transparent 75%,
+      #f1f5f9 75%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 75%,
+      #f1f5f9 75%
+    );
+
+  background-size: 20px 20px;
+
+  background-position:
+    0 0,
+    0 10px,
+    10px -10px,
+    -10px 0;
+
+  border-radius: 11px;
+
+  overflow: hidden;
+
+  border: 1px solid #e5e7eb;
+}
+
+.preview-wrapper img {
+  max-width: 100%;
+  max-height: 360px;
+
+  object-fit: contain;
+
+  display: block;
+}
+
+.resizer-preview p {
+  margin: 12px 0 0;
+
+  color: #6b7280;
+
+  font-size: 12px;
+}
+
+
+/* =========================================
+   CONTROLS
+========================================= */
+
+.resizer-controls {
+  display: flex;
+
+  flex-direction: column;
+}
+
+
+/* =========================================
+   DIMENSIONS
+========================================= */
+
+.dimension-row {
+  display: flex;
+
+  align-items: flex-end;
+
+  gap: 10px;
+}
+
+.input-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.input-group label,
+.format-group label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #475569;
+
+  font-size: 12px;
+
+  font-weight: 650;
+}
+
+.input-group input,
+.format-group select {
+  width: 100%;
+
+  height: 43px;
+
+  padding: 0 11px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #d1d5db;
+
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  color: #111827;
+
+  font-size: 13px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.input-group input:focus,
+.format-group select:focus {
+  border-color: #6366f1;
+
+  box-shadow:
+    0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.dimension-x {
+  padding-bottom: 12px;
+
+  color: #9ca3af;
+
+  font-size: 16px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================
+   RATIO
+========================================= */
+
+.ratio-checkbox {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: 18px;
+
+  color: #475569;
+
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+.ratio-checkbox input {
+  width: 15px;
+  height: 15px;
+
+  accent-color: #4f46e5;
+
+  cursor: pointer;
+}
+
+
+/* =========================================
+   FORMAT
+========================================= */
+
+.format-group {
+  margin-top: 20px;
+}
+
+.format-group select {
+  cursor: pointer;
+}
+
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+.resizer-actions {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+
+  margin-top: 20px;
+}
+
+.resizer-actions button {
+  width: 100%;
+
+  min-height: 43px;
+
+  border: none;
+
+  border-radius: 9px;
+
+  cursor: pointer;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+/* RESIZE */
+
+.resize-button {
+  background: #111827;
+  color: #ffffff;
+}
+
+.resize-button:hover {
+  background: #4f46e5;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 8px 18px rgba(79, 70, 229, 0.2);
+}
+
+
+/* DOWNLOAD */
+
+.download-button {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.download-button:hover {
+  background: #15803d;
+
+  transform: translateY(-1px);
+}
+
+
+/* RESET */
+
+.reset-button {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.reset-button:hover {
+  background: #e2e8f0;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+  .image-resizer-page {
+    padding: 35px 14px 60px;
+  }
+
+  .resizer-heading {
+    margin-bottom: 25px;
+  }
+
+  .resizer-heading h1 {
+    font-size: 30px;
+  }
+
+  .resizer-heading p {
+    font-size: 13px;
+  }
+
+  .resizer-upload {
+    min-height: 235px;
+
+    padding: 20px;
+
+    border-radius: 14px;
+  }
+
+  .resizer-upload-content h3 {
+    font-size: 18px;
+  }
+
+  .resizer-editor {
+    grid-template-columns: 1fr;
+
+    gap: 14px;
+  }
+
+  .resizer-preview,
+  .resizer-controls {
+    padding: 15px;
+
+    border-radius: 14px;
+  }
+
+  .preview-wrapper {
+    min-height: 230px;
+  }
+
+  .preview-wrapper img {
+    max-height: 280px;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+
+  .image-resizer-page {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .resizer-upload {
+    min-height: 220px;
+  }
+
+  .resizer-preview,
+  .resizer-controls {
+    padding: 12px;
+  }
+
+  .dimension-row {
+    gap: 7px;
+  }
+}
